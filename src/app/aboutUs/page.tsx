@@ -84,6 +84,7 @@ export default function About() {
         <>
             <Head>
                 <title>O nas | LWRO</title>
+
             </Head>
             <NavDefault/>
             <section

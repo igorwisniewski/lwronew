@@ -12,6 +12,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Head from "next/head";
 
+
 export default function HomePage() {
 
 // @ts-expect-error zwykle
@@ -74,6 +75,8 @@ const FadeInSection = ({ children }) => {
         <>
             <Head>
                 <title>Strona Główna | LWRO</title>
+                {/* Google Tag Manager */}
+
             </Head>
         <main>
             <NavDefault/>

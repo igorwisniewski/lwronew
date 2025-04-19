@@ -7,6 +7,7 @@ export default function Page() {
         <>
             <Head>
                 <title>Polityka Prywatności | LWRO</title>
+
             </Head>
             <main>
                 <NavDefault/>

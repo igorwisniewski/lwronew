@@ -54,6 +54,7 @@ const KursySection = () => {
     return (
         <>            <Head>
             <title>Kursy | LWRO</title>
+
         </Head>
         <main>
             <NavDefault/>
