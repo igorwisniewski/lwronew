@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+@theme{
+    --color-lwro-50:  #fcffe6;
+    --color-lwro-100: #f7ffb8;
+    --color-lwro-200: #f0ff8a;
+    --color-lwro-300: #eaff4c;
+    --color-lwro-400: #e4ff0c;
+    --color-lwro-500: #c7e10a;
+    --color-lwro-600: #a2b907;
+    --color-lwro-700: #7c9005;
+    --color-lwro-800: #586804;
+    --color-lwro-900: #343f02;
+    --color-lwro-950: #1e2301;
+
+}
+/* Ukrywa scrollbar dla całej strony */
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+body {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+    overflow-y: scroll; /* potrzebne żeby wciąż działało przewijanie */
+    position: relative;
+}::-webkit-scrollbar {
+     display: none;
+ }
+
+/* Ukrywa scrollbar — Firefox */
+html {
+    scrollbar-width: none;
+}
+
+/* Wymusza overflow, ale bez widocznego scrolla */
+body {
+    overflow-y: scroll;
+}
+
+/* Gradient po prawej krawędzi */
+@keyframes flowGradient {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 100%;
+    }
+}
+
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    background: linear-gradient(to bottom, #e4ff0c, #3c401b, #e4ff0c);
+    background-size: 100% 300%;
+    animation: flowGradient 10s linear infinite;
+    z-index: 50;
+    pointer-events: none;
+    transition: height 0.2s ease-out;
+}
