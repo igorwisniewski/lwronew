@@ -25,7 +25,7 @@ const packages = [
     },
     {
         name: "Dodatkowe godziny dla naszych kursantów",
-        price: "130zł",
+        price: "110zł",
         features: [" Cena za jedną godzinę "],
     },
 ];
