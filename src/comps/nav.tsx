@@ -18,6 +18,7 @@ export default function NavDefault() {
                     <ul className="hidden md:flex flex-1 justify-center space-x-8 text-sm font-medium">
                         <li><Link href="/aboutUs" className="transition hover:text-lwro-500">O nas</Link></li>
                         <li><Link href="/course" className="transition hover:text-lwro-500">Kursy</Link></li>
+                        <li><Link href="/faq" className="transition hover:text-lwro-500">FAQ</Link></li>
                         <li><Link href="/contact" className="transition hover:text-lwro-500">Kontakt</Link></li>
                     </ul>
 
@@ -48,9 +49,15 @@ export default function NavDefault() {
                 style={{ transformOrigin: 'top' }}
             >
                 <ul className="flex flex-col items-center space-y-4 p-6 text-base font-medium">
-                    <li><Link href="/aboutUs" onClick={() => setIsOpen(false)} className="hover:text-lwro-500">O nas</Link></li>
-                    <li><Link href="/course" onClick={() => setIsOpen(false)} className="hover:text-lwro-500">Kursy</Link></li>
-                    <li><Link href="/contact" onClick={() => setIsOpen(false)} className="hover:text-lwro-500">Kontakt</Link></li>
+                    <li><Link href="/aboutUs" onClick={() => setIsOpen(false)} className="hover:text-lwro-500">O
+                        nas</Link></li>
+                    <li><Link href="/course" onClick={() => setIsOpen(false)}
+                              className="hover:text-lwro-500">Kursy</Link></li>
+                    <li><Link href="/faq" onClick={() => setIsOpen(false)}
+                              className="hover:text-lwro-500">FAQ</Link></li>
+
+                    <li><Link href="/contact" onClick={() => setIsOpen(false)}
+                              className="hover:text-lwro-500">Kontakt</Link></li>
                 </ul>
             </div>
         </>

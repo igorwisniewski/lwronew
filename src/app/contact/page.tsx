@@ -53,7 +53,7 @@ const KontaktSection = () => {
                                 </div>
                                 <div className="flex items-start gap-4">
                                     <PhoneIcon className="h-6 w-6 text-lwro-500" />
-                                    <p>+48 787222001</p>
+                                    <p>+48 787 222 001</p>
                                 </div>
                                 <div className="flex items-start gap-4">
                                     <EnvelopeIcon className="h-6 w-6 text-lwro-500" />
