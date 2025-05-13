@@ -8,7 +8,7 @@ import Head from "next/head";
 const packages = [
     {
         name: "Dodatkowe godziny",
-        price: "130zł",
+        price: "140zł",
         features: [" Cena za jedną godzinę "],
     },
     {
@@ -25,7 +25,7 @@ const packages = [
     },
     {
         name: "Dodatkowe godziny dla naszych kursantów",
-        price: "110zł",
+        price: "120zł",
         features: [" Cena za jedną godzinę "],
     },
 ];
