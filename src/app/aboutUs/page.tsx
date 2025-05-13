@@ -218,25 +218,7 @@ export default function About() {
                 </section>
             </FadeInSection>
 
-            <FadeInSection>
-                <section className="py-20 text-center bg-white min-h-[100vh] content-center">
-                    <h2 className="text-3xl font-bold mb-12">Poznaj naszych instruktorów</h2>
 
-                    <div className="flex flex-wrap justify-center gap-10 px-4">
-                        <div className="bg-gray-50 rounded-xl p-6 shadow-md flex flex-col items-center w-64">
-                            <div className="w-24 h-24 bg-gray-200 rounded-full mb-4"/>
-                            <p className="font-semibold">Łukasz Wiśniewski</p>
-                            <p className="text-gray-500 text-sm">10+ lat doświadczenia</p>
-                        </div>
-
-                        <div className="bg-gray-50 rounded-xl p-6 shadow-md flex flex-col items-center w-64">
-                            <div className="w-24 h-24 bg-gray-200 rounded-full mb-4"/>
-                            <p className="font-semibold">Czarek Jóźków</p>
-                            <p className="text-gray-500 text-sm">5+ lat doświadczenia</p>
-                        </div>
-                    </div>
-                </section>
-            </FadeInSection>
 
 
             {/* CTA */}
