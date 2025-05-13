@@ -32,24 +32,27 @@ const packages = [
 
 const KursySection = () => {
     const [dates, setDates] = useState([]);
-
     useEffect(() => {
         const startDate = new Date("2024-04-28");
         const today = new Date();
-        const datesArray = [];
+        const datesArray: Date[] = [];
+
+        const tempDate = new Date(startDate); // kopia, by nie modyfikować oryginalnego obiektu
 
         while (datesArray.length < 3) {
-            if (startDate >= today) {
-                datesArray.push(new Date(startDate));
+            if (tempDate >= today) {
+                const adjustedDate = new Date(tempDate);
+                if (adjustedDate.getDay() === 0) { // 0 = niedziela
+                    adjustedDate.setDate(adjustedDate.getDate() + 1); // przesuń na poniedziałek
+                }
+                datesArray.push(adjustedDate);
             }
-            startDate.setDate(startDate.getDate() + 14);
+            tempDate.setDate(tempDate.getDate() + 14);
         }
-
-// @ts-expect-error zwykle
+        // @ts-expect-error zwykle
 
         setDates(datesArray);
     }, []);
-
 
     return (
         <>            <Head>
