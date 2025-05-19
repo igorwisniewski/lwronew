@@ -218,20 +218,47 @@ export default function About() {
                 </section>
             </FadeInSection>
 
+            <FadeInSection>
+                <section className="py-20 text-center bg-white min-h-[100vh] content-center">
+                    <h2 className="text-3xl font-bold mb-12">Poznaj naszych instruktorów</h2>
 
+                    <div className="flex flex-wrap justify-center gap-10 px-4">
+                        <div className="bg-gray-50 rounded-xl p-6 shadow-md flex flex-col items-center w-64">
+                            <div
+                                className="w-24 h-24 lg:w-40 lg:h-40  rounded-full mb-4 bg-cover bg-center"
+                                style={{backgroundImage: "url('/images/lukasz.webp')"}}
+                            />
+                            <p className="font-semibold">Łukasz Wiśniewski</p>
+                            <p className="text-gray-500 text-sm">10+ lat doświadczenia</p>
+                        </div>
+
+                        <div className="bg-gray-50 rounded-xl p-6 shadow-md flex flex-col items-center w-64">
+                            <div
+                                className="w-24 h-24 lg:w-40 lg:h-40 rounded-full mb-4 bg-cover bg-center"
+                                style={{backgroundImage: "url('/images/czarek.webp')"}}
+                            />
+                            <p className="font-semibold">Czarek Jóźków</p>
+                            <p className="text-gray-500 text-sm">5+ lat doświadczenia</p>
+                        </div>
+                    </div>
+                </section>
+
+            </FadeInSection>
 
 
             {/* CTA */}
             <FadeInSection>
-                <section className="relative overflow-hidden py-20 h-[40vh] text-white text-center bg-gradient-to-br from-lwro-300 to-lwro-900 flex flex-col justify-center items-center z-50">
+                <section
+                    className="relative overflow-hidden py-20 h-[40vh] text-white text-center bg-gradient-to-br from-lwro-300 to-lwro-900 flex flex-col justify-center items-center z-50">
 
 
-
-                    {/* Treść */}     <div className="relative z-10">
+                    {/* Treść */}
+                    <div className="relative z-10">
                         <h2 className="text-3xl font-bold mb-4">Gotowy wyjechać na drogę?</h2>
                         <p className="mb-6">Zapisz się dzisiaj!</p>
-                    <Link href="/contact"
-                          className="bg-lwro-400 text-black font-semibold px-6 py-3 rounded-full shadow hover:bg-black hover:text-lwro-400 transition">Zapisz się</Link>
+                        <Link href="/contact"
+                              className="bg-lwro-400 text-black font-semibold px-6 py-3 rounded-full shadow hover:bg-black hover:text-lwro-400 transition">Zapisz
+                            się</Link>
                     </div>
                 </section>
             </FadeInSection>
