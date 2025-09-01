@@ -9,7 +9,7 @@ import {
 import Footer from "@/comps/footer";
 import NavDefault from "@/comps/nav";
 import Head from "next/head";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Script from 'next/script';
 
 declare global {
@@ -20,32 +20,34 @@ declare global {
 
 const KontaktSection = () => {
     const formRef = useRef<HTMLFormElement>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // ZMIANA: Zaktualizowana funkcja handleSubmit
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        // 1. Zapobiegamy domyślnej wysyłce formularza, aby ją opóźnić
+        // Krok 1: Zawsze zatrzymuj domyślną wysyłkę na początku.
         e.preventDefault();
 
-        // 2. Definiujemy funkcję zwrotną (callback), która fizycznie wyśle formularz
-        const callback = () => {
+        // Zabezpieczenie przed podwójnym kliknięciem
+        if (isSubmitting || !formRef.current) {
+            return;
+        }
+
+        // Ustawiamy stan, by zablokować przycisk i pokazać "Wysyłanie..."
+        setIsSubmitting(true);
+
+        // Krok 2: Wyślij zdarzenie do Google. Nie czekaj na odpowiedź.
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'ads_conversion_Contact_1', {});
+        }
+
+        // Krok 3: Użyj małego opóźnienia, aby dać czas przeglądarce na wysłanie powyższego zdarzenia,
+        // zanim strona zacznie się przeładowywać z powodu wysyłki formularza.
+        setTimeout(() => {
             if (formRef.current) {
+                // Używamy .submit(), ponieważ nie ma już ryzyka pętli i jest to najbardziej bezpośrednia metoda.
                 formRef.current.submit();
             }
-        };
-
-        // 3. Sprawdzamy, czy funkcja gtag istnieje
-        if (typeof window.gtag === 'function') {
-            // Wysyłamy zdarzenie do Google z prośbą o uruchomienie callbacku po zakończeniu
-            window.gtag('event', 'ads_conversion_Contact_1', {
-                'event_callback': callback,
-                'event_timeout': 2000, // Czas awaryjny - jeśli Google nie odpowie w 2s, formularz i tak się wyśle
-            });
-        } else {
-            // Jeśli z jakiegoś powodu gtag się nie załadował, od razu wysyłamy formularz
-            callback();
-        }
+        }, 400); // 0.4 sekundy to wystarczająco dużo czasu na wysłanie sygnału.
     };
-
     return (
         <>
             <Head>
@@ -76,7 +78,6 @@ const KontaktSection = () => {
 
                         <div className="grid md:grid-cols-2 gap-8 ">
                             <div className="bg-white p-6 rounded-xl shadow space-y-4 content-center">
-                                {/* ... dane kontaktowe bez zmian ... */}
                                 <div className="flex items-start gap-4">
                                     <MapPinIcon className="h-6 w-6 text-lwro-500" />
                                     <p>Aleksandra Ostrowskiego 9/201, 53-238 Wrocław</p>
@@ -95,7 +96,6 @@ const KontaktSection = () => {
                                 </div>
                             </div>
 
-                            {/* ZMIANA: Atrybut onSubmit jest teraz przekazywany bez opakowania w funkcję anonimową */}
                             <form
                                 ref={formRef}
                                 className="bg-white p-6 rounded-xl shadow space-y-4"
@@ -103,7 +103,6 @@ const KontaktSection = () => {
                                 method="POST"
                                 onSubmit={handleSubmit}
                             >
-                                {/* ... pola formularza bez zmian ... */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <input
                                         type="text"
@@ -137,13 +136,13 @@ const KontaktSection = () => {
                                 />
                                 <button
                                     type="submit"
-                                    className="w-full bg-lwro-500 hover:bg-white hover:text-lwro-500 font-semibold py-2 px-4 rounded-md transition"
+                                    disabled={isSubmitting}
+                                    className="w-full bg-lwro-500 hover:bg-white hover:text-lwro-500 font-semibold py-2 px-4 rounded-md transition disabled:opacity-50"
                                 >
-                                    Wyślij wiadomość
+                                    {isSubmitting ? 'Wysyłanie...' : 'Wyślij wiadomość'}
                                 </button>
                             </form>
                         </div>
-
                         <div className="mt-16">
                             <div className="h-96 w-full bg-gray-300 rounded-xl flex items-center justify-center text-gray-600">
                                 <iframe
