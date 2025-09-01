@@ -9,17 +9,17 @@ import {
 import Footer from "@/comps/footer";
 import NavDefault from "@/comps/nav";
 import Head from "next/head";
-import { useRef } from "react"; // ← DODANE
+import { useRef } from "react";
+import Script from 'next/script'; // ← DODANE
 
 declare global {
     interface Window {
         gtag?: (...args: unknown[]) => void;
-
     }
 }
 
 const KontaktSection = () => {
-    const formRef = useRef<HTMLFormElement>(null); // ← DODANE
+    const formRef = useRef<HTMLFormElement>(null);
 
     const handleSubmit = () => {
         if (typeof window !== 'undefined') {
@@ -33,8 +33,22 @@ const KontaktSection = () => {
         <>
             <Head>
                 <title>Kontakt | LWRO</title>
-
             </Head>
+
+            {/* ↓↓↓ DODANY TAG GOOGLE ↓↓↓ */}
+            <Script
+                strategy="afterInteractive"
+                src="https://www.googletagmanager.com/gtag/js?id=AW-16570063009"
+            />
+            <Script id="gtag-init" strategy="afterInteractive">
+                {`
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag(){dataLayer.push(arguments);}
+                    gtag('js', new Date());
+                    gtag('config', 'AW-16570063009');
+                `}
+            </Script>
+            {/* ↑↑↑ KONIEC TAGU GOOGLE ↑↑↑ */}
 
             <main>
                 <NavDefault />
@@ -66,11 +80,11 @@ const KontaktSection = () => {
                             </div>
 
                             <form
-                                ref={formRef} // ← DODANE
+                                ref={formRef}
                                 className="bg-white p-6 rounded-xl shadow space-y-4"
                                 action="https://formspree.io/f/xblgngnd"
                                 method="POST"
-                                onSubmit={handleSubmit} // ← DODANE
+                                onSubmit={handleSubmit}
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <input
