@@ -1,4 +1,3 @@
-
 'use client'
 import Footer from "@/comps/footer"
 import NavDefault from "@/comps/nav";
@@ -11,7 +10,7 @@ import styles from "../comps/Main.module.css"
 import Link from "next/link";
 import Image from "next/image";
 import Head from "next/head";
-
+import Script from "next/script"; // <-- DODAJ TEN IMPORT
 
 export default function HomePage() {
 
@@ -75,8 +74,7 @@ const FadeInSection = ({ children }) => {
         <>
             <Head>
                 <title>Strona Główna | LWRO</title>
-                {/* Google Tag Manager */}
-
+                {/* Google Tag Manager - nie musisz już nic tutaj dodawać */}
             </Head>
         <main>
             <NavDefault/>
@@ -221,6 +219,21 @@ const FadeInSection = ({ children }) => {
             </FadeInSection>
             <CookieBanner/>
             <Footer/>
-        </main></>
+        </main>
+
+        {/* --- DODAJ TE DWA SKRYPTY TUTAJ --- */}
+        <Script
+            strategy="afterInteractive"
+            src="https://www.googletagmanager.com/gtag/js?id=AW-16570063009"
+        />
+        <Script id="google-analytics-config" strategy="afterInteractive">
+            {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'AW-16570063009');
+            `}
+        </Script>
+        </>
     )
 }

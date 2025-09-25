@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://lwro.pl
+
+# Sitemaps
+Sitemap: https://lwro.pl/sitemap.xml
