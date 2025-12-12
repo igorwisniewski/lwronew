@@ -13,7 +13,7 @@ const packages = [
     },
     {
         name: "Kurs na prawo jazdy kategorii B",
-        price: "3499zł",
+        price: "3499zł ",
         features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach","egzamin wewnętrzny praktyczny i teroretyczny"],
         highlighted: true,
     },
