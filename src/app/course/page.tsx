@@ -13,13 +13,13 @@ const packages = [
     },
     {
         name: "Kurs na prawo jazdy kategorii B",
-        price: "3499zł ",
+        price: "3999zł ",
         features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach","egzamin wewnętrzny praktyczny i teroretyczny"],
         highlighted: true,
     },
     {
         name: "Kurs przyspieszony na prawo jazdy kat. B",
-        price: "4499zł",
+        price: "4999zł",
         features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach","egzamin wewnętrzny praktyczny i teroretyczny"],
         highlighted: true,
     },
