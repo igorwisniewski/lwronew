@@ -31,91 +31,109 @@ const packages = [
 ];
 
 const KursySection = () => {
-    const [dates, setDates] = useState([]);
+    // Poprawione typowanie: tablica obiektów Date
+    const [dates, setDates] = useState<Date[]>([]);
+
     useEffect(() => {
-        const startDate = new Date("2024-04-28");
         const today = new Date();
+        const currentYear = today.getFullYear();
+        
+        // USTAWIENIE DATY STARTOWEJ: 23 lutego bieżącego roku
+        // Miesiące w JS są indeksowane od 0 (0 = styczeń, 1 = luty)
+        const startDate = new Date(currentYear, 1, 23); 
+
         const datesArray: Date[] = [];
+        const tempDate = new Date(startDate);
 
-        const tempDate = new Date(startDate); // kopia, by nie modyfikować oryginalnego obiektu
-
+        // Pętla generująca daty. 
+        // Jeśli chcesz wypisać wszystkie do końca roku, zmień warunek pętli na: 
+        // while (tempDate.getFullYear() === currentYear)
+        // Obecnie: szuka 3 najbliższych terminów.
+        
         while (datesArray.length < 3) {
+            
+            // Logika: Jeśli wyliczona data (tempDate) jest dzisiaj lub w przyszłości -> dodaj do listy
+            // Jeśli jest w przeszłości -> pomiń i dodaj 14 dni, aż trafisz na przyszłą datę
+            
             if (tempDate >= today) {
-                const adjustedDate = new Date(tempDate);
-                if (adjustedDate.getDay() === 0) { // 0 = niedziela
-                    adjustedDate.setDate(adjustedDate.getDate() + 1); // przesuń na poniedziałek
-                }
-                datesArray.push(adjustedDate);
+                datesArray.push(new Date(tempDate));
+            } else {
+                // Opcjonalnie: Jeśli dzisiaj jest np. maj, a my zaczynamy pętlę od lutego,
+                // ten warunek `else` jest pusty, po prostu data się inkrementuje poniżej
+                // i pętla kręci się tak długo, aż znajdzie aktualny termin.
             }
+
+            // Dodaj 14 dni do aktualnej daty w pętli
             tempDate.setDate(tempDate.getDate() + 14);
+
+            // Zabezpieczenie (break), żeby nie wyszło poza następny rok w przypadku błędu
+            if (tempDate.getFullYear() > currentYear + 1) break;
         }
-        // @ts-expect-error zwykle
 
         setDates(datesArray);
     }, []);
 
     return (
-        <>            <Head>
-            <title>Kursy | LWRO</title>
+        <>            
+            <Head>
+                <title>Kursy | LWRO</title>
+            </Head>
+            <main>
+                <NavDefault/>
+                <section className="bg-gray-50 py-20 mt-10">
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl font-bold">Wybierz idealny kurs jazdy</h2>
+                        <p className="text-gray-600 mt-2">
+                            Pakiety dostosowane do Twoich potrzeb i budżetu
+                        </p>
+                    </div>
 
-        </Head>
-        <main>
-            <NavDefault/>
-            <section className="bg-gray-50 py-20 mt-10">
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl font-bold">Wybierz idealny kurs jazdy</h2>
-                    <p className="text-gray-600 mt-2">
-                        Pakiety dostosowane do Twoich potrzeb i budżetu
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-3/4 mx-auto px-4">
-                    {packages.map((pkg) => (
-                        <div
-                            key={pkg.name}
-                            className={`p-6 rounded-xl shadow-lg text-center flex flex-col items-center ${
-                                pkg.highlighted ? "bg-lwro-600 text-white" : "bg-white"
-                            }`}
-                        >
-                            <AcademicCapIcon
-                                className={`h-10 w-10 mb-4 ${pkg.highlighted ? "text-white" : "text-lwro-600"}`}/>
-                            <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
-                            <p className="text-3xl font-semibold mb-4">{pkg.price}<span
-                                className="text-base font-normal"> </span></p>
-                            <ul className="mb-6 space-y-2 text-sm">
-                                {pkg.features.map((feature) => (
-                                    <li key={feature}>✓ {feature}</li>
-                                ))}
-                            </ul>
-
-                        </div>
-                    ))}
-                </div>
-
-                <div className="max-w-4xl mx-auto mt-16 text-center">
-                    <h3 className="text-2xl font-bold mb-4">Najbliższe terminy kursów</h3>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-gray-700">
-                        {dates.map((date, i) => (
-                            <li
-                                key={i}
-                                className="bg-white rounded-lg shadow p-4 font-medium"
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-3/4 mx-auto px-4">
+                        {packages.map((pkg) => (
+                            <div
+                                key={pkg.name}
+                                className={`p-6 rounded-xl shadow-lg text-center flex flex-col items-center ${
+                                    pkg.highlighted ? "bg-lwro-600 text-white" : "bg-white"
+                                }`}
                             >
+                                <AcademicCapIcon
+                                    className={`h-10 w-10 mb-4 ${pkg.highlighted ? "text-white" : "text-lwro-600"}`}/>
+                                <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
+                                <p className="text-3xl font-semibold mb-4">{pkg.price}<span
+                                    className="text-base font-normal"> </span></p>
+                                <ul className="mb-6 space-y-2 text-sm">
+                                    {pkg.features.map((feature) => (
+                                        <li key={feature}>✓ {feature}</li>
+                                    ))}
+                                </ul>
 
-                                {// @ts-expect-error zwykle
+                            </div>
+                        ))}
+                    </div>
 
-                                    date.toLocaleDateString("pl-PL", {
+                    <div className="max-w-4xl mx-auto mt-16 text-center">
+                        <h3 className="text-2xl font-bold mb-4">Najbliższe terminy kursów</h3>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-gray-700">
+                            {dates.map((date, i) => (
+                                <li
+                                    key={i}
+                                    className="bg-white rounded-lg shadow p-4 font-medium"
+                                >
+                                    {/* Usunięto @ts-expect-error, bo teraz dates jest poprawnie otypowane */}
+                                    {date.toLocaleDateString("pl-PL", {
                                         weekday: "long",
                                         year: "numeric",
                                         month: "long",
                                         day: "numeric",
                                     })}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-            <Footer/>
-        </main></>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+                <Footer/>
+            </main>
+        </>
     );
 };
 
