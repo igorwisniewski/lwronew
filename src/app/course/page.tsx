@@ -74,9 +74,7 @@ const KursySection = () => {
 
     return (
         <>            
-            <Head>
-                <title>Kursy | LWRO</title>
-            </Head>
+     
             <main>
                 <NavDefault/>
                 <section className="bg-gray-50 py-20 mt-10">
