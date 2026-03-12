@@ -1,14 +1,8 @@
 import Footer from "@/comps/footer";
 import NavDefault from "@/comps/nav";
-import Head from "next/head";
 
 export default function Page() {
     return (
-        <>
-            <Head>
-                <title>Polityka Prywatności | LWRO</title>
-
-            </Head>
             <main>
                 <NavDefault/>
                 <section className="max-w-4xl mx-auto px-4 py-16">
@@ -54,7 +48,5 @@ export default function Page() {
                 <Footer/>
 
             </main>
-
-        </>
     );
 }

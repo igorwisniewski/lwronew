@@ -1,5 +1,4 @@
 'use client'
-import Head from "next/head";
 import NavDefault from "@/comps/nav";
 import Footer from "@/comps/footer";
 import { useState } from 'react';
@@ -78,10 +77,7 @@ export default function Faq(){
         };
 
         return(
-        <>
-            <Head>
-                <title>Faq</title>
-            </Head>
+        <main>
             <NavDefault/>
             <section className="min-h-screen bg-gray-50 py-16 px-4 m-10">
                 <div className="max-w-3xl mx-auto">
@@ -135,6 +131,6 @@ export default function Faq(){
             </section>
             <Footer/>
 
-        </>
+        </main>
     )
 }

@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react';
-import Head from 'next/head';
 import styles from './About.module.css';
 import {
     AcademicCapIcon,
@@ -12,7 +11,6 @@ import {
 } from "@heroicons/react/24/outline";
 import NavDefault from "@/comps/nav";
 import  Image from 'next/image';
-import Footer from "@/comps/footer";
 import Link from "next/link";
 
 const features = [
@@ -81,11 +79,7 @@ const FadeInSection = ({ children }) => {
 
 export default function About() {
     return (
-        <>
-            <Head>
-                <title>O nas | LWRO</title>
-
-            </Head>
+        <main>
             <NavDefault/>
             <section
                 className="relative bg-cover bg-center h-[100vh] flex flex-col justify-center items-center text-white text-center"
@@ -262,7 +256,6 @@ export default function About() {
                     </div>
                 </section>
             </FadeInSection>
-            <Footer/>
-        </>
+        </main>
     );
 }

@@ -3,7 +3,6 @@ import { AcademicCapIcon } from '@heroicons/react/24/solid';
 import { useEffect, useState } from 'react';
 import NavDefault from "@/comps/nav";
 import Footer from "@/comps/footer";
-import Head from "next/head";
 
 const packages = [
     {
@@ -55,10 +54,6 @@ const KursySection = () => {
     }, []);
 
     return (
-        <>            <Head>
-            <title>Kursy | LWRO</title>
-
-        </Head>
         <main>
             <NavDefault/>
             <section className="bg-gray-50 py-20 mt-10">
@@ -115,7 +110,7 @@ const KursySection = () => {
                 </div>
             </section>
             <Footer/>
-        </main></>
+        </main>
     );
 };
 

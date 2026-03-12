@@ -9,7 +9,6 @@ import {useEffect, useState, useRef} from "react";
 import styles from "../comps/Main.module.css"
 import Link from "next/link";
 import Image from "next/image";
-import Head from "next/head";
 import Script from "next/script"; // <-- DODAJ TEN IMPORT
 
 export default function HomePage() {
@@ -72,10 +71,6 @@ const FadeInSection = ({ children }) => {
 
     return (
         <>
-            <Head>
-                <title>Strona Główna | LWRO</title>
-                {/* Google Tag Manager - nie musisz już nic tutaj dodawać */}
-            </Head>
         <main>
             <NavDefault/>
             <section
