@@ -1,6 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Dozwolone originy dla Server Actions (produkcja i dev)
+  allowedDevOrigins: [
+    'localhost:3000',
+    'localhost:3001',
+    'lwro.pl',
+    '*.lwro.pl',
+  ],
+  experimental: {
+    serverActions: {
+      allowedOrigins: [
+        'localhost:3000',
+        'localhost:3001',
+        'lwro.pl',
+        '*.lwro.pl',
+      ],
+    },
+  },
   images: {
     remotePatterns: [
       {

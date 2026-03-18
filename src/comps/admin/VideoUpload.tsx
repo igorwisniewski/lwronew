@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import * as tus from 'tus-js-client'
 import { CloudArrowUpIcon, CheckCircleIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline'
 
 interface VideoUploadProps {
@@ -13,72 +14,74 @@ export default function VideoUpload({ onUploadComplete }: VideoUploadProps) {
     const [progress, setProgress] = useState(0)
     const [status, setStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle')
     const [error, setError] = useState<string | null>(null)
+    const [uploadInstance, setUploadInstance] = useState<tus.Upload | null>(null)
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             setFile(e.target.files[0])
             setStatus('idle')
             setProgress(0)
+            setError(null)
         }
     }
 
-    const startUpload = async () => {
+    const formatBytes = (bytes: number) => {
+        if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`
+        if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+        return `${(bytes / 1024).toFixed(1)} KB`
+    }
+
+    const startUpload = () => {
         if (!file) return
 
         setUploading(true)
         setStatus('uploading')
         setError(null)
+        setProgress(0)
 
-        try {
-            // 1. Get upload URL
-            const urlRes = await fetch('/api/admin/video/upload-url', { method: 'POST' })
-            const urlData = await urlRes.json()
-
-            if (!urlRes.ok) throw new Error(urlData.error || 'Failed to get upload URL')
-
-            const { uploadURL, uid } = urlData
-
-            // 2. Upload file
-            const formData = new FormData()
-            formData.append('file', file)
-
-            const xhr = new XMLHttpRequest()
-            xhr.open('POST', uploadURL)
-
-            xhr.upload.onprogress = (event) => {
-                if (event.lengthComputable) {
-                    const percentComplete = Math.round((event.loaded / event.total) * 100)
-                    setProgress(percentComplete)
-                }
-            }
-
-            xhr.onload = () => {
-                if (xhr.status === 200 || xhr.status === 201) {
-                    setStatus('success')
-                    setUploading(false)
-                    onUploadComplete(uid)
-                } else {
-                    setStatus('error')
-                    setError('Błąd serwera podczas wgrywania.')
-                    setUploading(false)
-                }
-            }
-
-            xhr.onerror = () => {
-                setStatus('error')
-                setError('Błąd sieciowy podczas wgrywania.')
+        // tus-js-client używa `endpoint` — sam wyśle POST z nagłówkami TUS do backendu
+        // Backend doda token i zforwarduje do Cloudflare, zwróci Location header
+        // tus-js-client odczyta Location i zacznie wysyłać PATCH bezpośrednio do Cloudflare
+        const upload = new tus.Upload(file, {
+            endpoint: '/api/admin/video/upload-url',
+            chunkSize: 50 * 1024 * 1024, // 50 MB per chunk
+            retryDelays: [0, 1000, 3000, 5000, 10000],
+            metadata: {
+                filename: file.name,
+                filetype: file.type,
+                maxDurationSeconds: '7200',
+            },
+            onProgress(bytesUploaded, bytesTotal) {
+                const percent = Math.round((bytesUploaded / bytesTotal) * 100)
+                setProgress(percent)
+            },
+            onSuccess() {
+                // Pobierz media ID z URL uploadu
+                const uploadUrl = upload.url || ''
+                const uid = uploadUrl.split('/').pop() || ''
+                console.log('[VideoUpload] Sukces! URL:', uploadUrl, 'UID:', uid)
+                setStatus('success')
                 setUploading(false)
-            }
+                onUploadComplete(uid)
+            },
+            onError(err) {
+                console.error('[VideoUpload] TUS Error:', err)
+                setStatus('error')
+                setError(`Błąd TUS: ${err.message || 'Nieznany błąd'}`)
+                setUploading(false)
+            },
+        })
 
-            xhr.send(formData)
+        setUploadInstance(upload)
+        upload.start()
+    }
 
-        } catch (err) {
-            console.error('Upload Error:', err)
-            setStatus('error')
-            const message = err instanceof Error ? err.message : 'Wystąpił nieoczekiwany błąd.'
-            setError(message)
-            setUploading(false)
-        }
+    const resumeUpload = () => {
+        if (!uploadInstance) return
+        setStatus('uploading')
+        setUploading(true)
+        setError(null)
+        uploadInstance.start()
     }
 
     return (
@@ -101,26 +104,30 @@ export default function VideoUpload({ onUploadComplete }: VideoUploadProps) {
                 </label>
 
                 {file && status === 'idle' && (
-                    <button
-                        onClick={startUpload}
-                        className="px-6 py-2 bg-lwro-600 text-white rounded-lg hover:bg-lwro-700 transition font-semibold"
-                    >
-                        Rozpocznij Wgrywanie
-                    </button>
+                    <div className="text-center">
+                        <p className="text-sm text-gray-500 mb-2">Rozmiar: {formatBytes(file.size)}</p>
+                        <button
+                            onClick={startUpload}
+                            className="px-6 py-2 bg-lwro-600 text-white rounded-lg hover:bg-lwro-700 transition font-semibold"
+                        >
+                            Rozpocznij Wgrywanie
+                        </button>
+                    </div>
                 )}
 
                 {status === 'uploading' && (
                     <div className="w-full space-y-2">
                         <div className="flex justify-between text-sm text-gray-600">
-                            <span>Wgrywanie...</span>
+                            <span>Wgrywanie... ({formatBytes(file ? file.size * progress / 100 : 0)} / {formatBytes(file?.size ?? 0)})</span>
                             <span>{progress}%</span>
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2.5">
                             <div
                                 className="bg-lwro-600 h-2.5 rounded-full transition-all duration-300"
                                 style={{ width: `${progress}%` }}
-                            ></div>
+                            />
                         </div>
+                        <p className="text-xs text-gray-400 text-center">Duże pliki mogą chwilę potrwać — upload można wznowić jeśli zostanie przerwany</p>
                     </div>
                 )}
 
@@ -132,9 +139,19 @@ export default function VideoUpload({ onUploadComplete }: VideoUploadProps) {
                 )}
 
                 {status === 'error' && (
-                    <div className="flex items-center text-red-600 space-x-2">
-                        <ExclamationTriangleIcon className="w-5 h-5" />
-                        <span className="font-medium">{error || 'Błąd wgrywania.'}</span>
+                    <div className="flex flex-col items-center space-y-2">
+                        <div className="flex items-center text-red-600 space-x-2">
+                            <ExclamationTriangleIcon className="w-5 h-5" />
+                            <span className="font-medium">{error || 'Błąd wgrywania.'}</span>
+                        </div>
+                        {uploadInstance && (
+                            <button
+                                onClick={resumeUpload}
+                                className="px-4 py-1.5 text-sm bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition"
+                            >
+                                Wznów Upload
+                            </button>
+                        )}
                     </div>
                 )}
             </div>
