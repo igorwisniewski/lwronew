@@ -3,7 +3,8 @@
 import { createClient } from '@/utils/supabase/client'
 import Link from 'next/link'
 import { PlayCircleIcon } from '@heroicons/react/24/solid'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import gsap from 'gsap'
 
 interface UserCourse {
@@ -17,6 +18,16 @@ interface UserCourse {
 }
 
 export default function PanelPage() {
+    return (
+        <Suspense fallback={<div>Ładowanie panelu...</div>}>
+            <PanelContent />
+        </Suspense>
+    )
+}
+
+function PanelContent() {
+    const searchParams = useSearchParams()
+    const sessionId = searchParams.get('session_id')
     const [userCourses, setUserCourses] = useState<UserCourse[] | null>(null)
     const [loading, setLoading] = useState(true)
 
@@ -26,6 +37,15 @@ export default function PanelPage() {
             const { data: { user } } = await supabase.auth.getUser()
 
             if (user) {
+                // FALLBACK: Jeśli wracamy ze Stripe, najpierw potwierdzamy płatność
+                if (sessionId) {
+                    await fetch('/api/confirm-payment', {
+                        method: 'POST',
+                        body: JSON.stringify({ sessionId }),
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                }
+
                 const { data } = await supabase
                     .from('user_courses')
                     .select(`

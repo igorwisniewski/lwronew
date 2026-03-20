@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpenIcon, UsersIcon, HomeIcon, ArrowRightOnRectangleIcon } from "@heroicons/react/24/outline";
+import { BookOpenIcon, UsersIcon, HomeIcon, ArrowRightOnRectangleIcon, CreditCardIcon } from "@heroicons/react/24/outline";
 import { logout } from "@/app/auth/actions";
 
 export default function AdminLayout({
@@ -22,6 +22,10 @@ export default function AdminLayout({
                     <Link href="/admin/kursy" className="flex items-center space-x-2 p-3 text-gray-700 hover:bg-gray-50 rounded-lg">
                         <BookOpenIcon className="w-5 h-5" />
                         <span>Zarządzaj Kursami</span>
+                    </Link>
+                    <Link href="/admin/zamowienia" className="flex items-center space-x-2 p-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <CreditCardIcon className="w-5 h-5" />
+                        <span>Zamówienia</span>
                     </Link>
                     <Link href="/admin/uzytkownicy" className="flex items-center space-x-2 p-3 text-gray-700 hover:bg-gray-50 rounded-lg">
                         <UsersIcon className="w-5 h-5" />

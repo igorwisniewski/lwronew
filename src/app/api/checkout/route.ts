@@ -56,7 +56,7 @@ export async function POST(request: Request) {
                 },
             ],
             mode: 'payment',
-            success_url: `${baseUrl}/panel?success=true`,
+            success_url: `${baseUrl}/panel?success=true&session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${baseUrl}/kursy-online/${courseId}?canceled=true`,
             metadata: {
                 courseId: course.id,

@@ -27,27 +27,32 @@ export async function POST(req: Request) {
     // Obsługa udanej płatności Checkout
     if (event.type === 'checkout.session.completed') {
         const session = event.data.object as Stripe.Checkout.Session
+        console.log('Stripe Session Metadata:', session.metadata)
+        
         const courseId = session.metadata?.courseId
         const userId = session.metadata?.userId
         const email = session.customer_email || session.metadata?.userEmail
+
+        console.log('Webhook parsed data:', { courseId, userId, email })
 
         if (courseId && userId && email) {
             const supabase = createAdminClient()
 
             // 1. Dodajemy dostęp użytkownikowi do kursu
-            console.log(`Assigning course ${courseId} to user ${userId}...`)
-            const { error: dbError } = await supabase
+            console.log(`Granting access: User ${userId} -> Course ${courseId}`)
+            const { data, error: dbError } = await supabase
                 .from('user_courses')
                 .insert([{ user_id: userId, course_id: courseId }])
+                .select()
 
             if (dbError) {
                 if (dbError.code === '23505') {
-                    console.log('User already has access to this course.')
+                    console.log('Note: User already had access to this course.')
                 } else {
-                    console.error('Error assigning course to user:', dbError)
+                    console.error('CRITICAL: Database error during webhook processing:', dbError)
                 }
             } else {
-                console.log('Successfully assigned course in database.')
+                console.log('Successfully added course access in DB:', data)
             }
 
             // 2. Pobieramy dane kursu do maila
@@ -59,13 +64,23 @@ export async function POST(req: Request) {
 
             // 3. Wysyłamy e-mail potwierdzający
             if (course) {
-                const { sendPurchaseEmail } = await import('@/utils/resend')
-                await sendPurchaseEmail({
-                    email,
-                    courseTitle: course.title,
-                })
-                console.log(`Success: Access granted and email sent to ${email} for course ${course.title}`)
+                try {
+                    const { sendPurchaseEmail } = await import('@/utils/resend')
+                    await sendPurchaseEmail({
+                        email,
+                        courseTitle: course.title,
+                    })
+                    console.log(`Success: Email sent to ${email} for course ${course.title}`)
+                } catch (emailErr) {
+                    console.error('Error sending purchase email:', emailErr)
+                }
             }
+        } else {
+            console.error('Webhook Error: Missing required metadata in Stripe session', {
+                hasCourseId: !!courseId,
+                hasUserId: !!userId,
+                hasEmail: !!email
+            })
         }
     }
 
