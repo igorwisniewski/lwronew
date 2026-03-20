@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { createClient } from '@/utils/supabase/server'
+import { createAdminClient } from '@/utils/supabase/admin'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
     apiVersion: '2026-02-25.clover',
@@ -31,19 +31,23 @@ export async function POST(req: Request) {
         const userId = session.metadata?.userId
         const email = session.customer_email || session.metadata?.userEmail
 
-        console.log('Session data:', { courseId, userId, email })
-
         if (courseId && userId && email) {
-            const supabase = await createClient()
+            const supabase = createAdminClient()
 
             // 1. Dodajemy dostęp użytkownikowi do kursu
+            console.log(`Assigning course ${courseId} to user ${userId}...`)
             const { error: dbError } = await supabase
                 .from('user_courses')
                 .insert([{ user_id: userId, course_id: courseId }])
 
-            if (dbError && dbError.code !== '23505') {
-                console.error('Error assigning course to user:', dbError)
-                return NextResponse.json({ error: 'Database error' }, { status: 500 })
+            if (dbError) {
+                if (dbError.code === '23505') {
+                    console.log('User already has access to this course.')
+                } else {
+                    console.error('Error assigning course to user:', dbError)
+                }
+            } else {
+                console.log('Successfully assigned course in database.')
             }
 
             // 2. Pobieramy dane kursu do maila

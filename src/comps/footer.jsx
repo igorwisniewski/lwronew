@@ -16,6 +16,8 @@ export default function Footer() {
                         <li><Link href="/aboutUs" className="hover:underline">O nas</Link></li>
                         <li><Link href="/course" className="hover:underline">Kursy</Link></li>
                         <li><Link href="/contact" className="hover:underline">Kontakt</Link></li>
+                        <li><Link href="/regulamin" className="hover:underline">Regulamin</Link></li>
+                        <li><Link href="/privacy-policy" className="hover:underline">Polityka prywatności</Link></li>
                     </ul>
                 </div>
 
