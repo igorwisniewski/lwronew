@@ -7,7 +7,7 @@ export default function RegulaminPage() {
             <NavDefault />
             <section className="max-w-4xl mx-auto px-4 py-16 mt-10">
                 <h1 className="text-3xl font-bold mb-6">REGULAMIN USŁUGI ONLINE</h1>
-                <p className="font-semibold text-lg mb-2">„Lwro Łukasz Wiśniewski"</p>
+                <p className="font-semibold text-lg mb-2">„Lwro Łukasz Wiśniewski&quot;</p>
                 <div className="text-sm text-gray-600 mb-8 border-b pb-4">
                     <p>Obowiązuje od: 20.03.2026</p>
                     <p>Wersja: 1.0</p>
@@ -17,7 +17,7 @@ export default function RegulaminPage() {
                     <section>
                         <h2 className="text-xl font-bold mb-4 border-l-4 border-lwro-500 pl-4 py-1">§ 1. POSTANOWIENIA OGÓLNE</h2>
                         <ol className="list-decimal pl-6 space-y-3">
-                            <li>Niniejszy Regulamin określa zasady korzystania z usługi online dostępnego pod adresem <a href="https://lwro.pl" className="text-lwro-600 hover:underline">https://lwro.pl</a> (dalej: „Sklep"), zasady zawierania umów sprzedaży za pośrednictwem Sklepu oraz prawa i obowiązki Sprzedawcy i Klientów.</li>
+                            <li>Niniejszy Regulamin określa zasady korzystania z usługi online dostępnego pod adresem <a href="https://lwro.pl" className="text-lwro-600 hover:underline">https://lwro.pl</a> (dalej: „Sklep&quot;), zasady zawierania umów sprzedaży za pośrednictwem Sklepu oraz prawa i obowiązki Sprzedawcy i Klientów.</li>
                             <li>Właścicielem i operatorem Sklepu jest:
                                 <ul className="mt-2 space-y-1 font-medium">
                                     <li>Firma: Lwro Łukasz Wiśniewski</li>
@@ -25,7 +25,7 @@ export default function RegulaminPage() {
                                     <li>NIP: 7642355990</li>
                                     <li>REGON: 369546240</li>
                                     <li>E-mail: kontakt@lwro.pl</li>
-                                    <li className="font-normal italic">(dalej: „Sprzedawca")</li>
+                                    <li className="font-normal italic">(dalej: „Sprzedawca&quot;)</li>
                                 </ul>
                             </li>
                             <li>Sklep prowadzi sprzedaż za pośrednictwem sieci Internet. Informacje zamieszczone na stronach Sklepu nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego, lecz zaproszenie do zawarcia umowy (art. 71 k.c.).</li>
@@ -48,7 +48,7 @@ export default function RegulaminPage() {
                             <p><strong>Produkt</strong> — dostępny w Sklepie towar lub usługa będący przedmiotem umowy sprzedaży między Klientem a Sprzedawcą.</p>
                             <p><strong>Koszyk</strong> — element oprogramowania Sklepu, w którym widoczne są wybrane przez Klienta Produkty do zakupu, umożliwiający ustalenie i modyfikację danych Zamówienia.</p>
                             <p><strong>Konto</strong> — indywidualny panel administracyjny Klienta uruchomiony po zarejestrowaniu i zalogowaniu w Sklepie.</p>
-                            <p><strong>Regulamin</strong> — niniejszy regulamin Sklepu dostępny pod adresem <a href="https://lwro.pl/regulamin" className="text-lwro-600 hover:underline">https://lwro.pl/regulamin</a>.</p>
+                            <p><strong>Regulamin</strong> — niniejszy regulamin Sklepu dostępny pod adresem <a href="https://lwro.pl/regulamin" className="text-lwro-600 hover:underline">https://lwro.pl/regulamin</a> (dalej: „Regulamin&quot;).</p>
                         </div>
                     </section>
 
@@ -75,10 +75,10 @@ export default function RegulaminPage() {
                             <li>Zamówienia można składać przez całą dobę, 7 dni w tygodniu, przez cały rok.</li>
                             <li>Procedura złożenia Zamówienia:
                                 <ul className="list-disc pl-6 mt-1">
-                                    <li>wybór Produktu i kliknięcie „Dodaj do koszyka";</li>
+                                    <li>wybór Produktu i kliknięcie „Dodaj do koszyka&quot;;</li>
                                     <li>przejście do Koszyka i weryfikacja wybranych Produktów;</li>
                                     <li>wypełnienie formularza zamówienia (dane adresowe, wybór dostawy i płatności);</li>
-                                    <li>zaakceptowanie Regulaminu i kliknięcie przycisku „Zamów i zapłać" — co stanowi złożenie oferty zawarcia umowy sprzedaży;</li>
+                                    <li>zaakceptowanie Regulaminu i kliknięcie przycisku „Zamów i zapłać&quot; — co stanowi złożenie oferty zawarcia umowy sprzedaży;</li>
                                     <li>dokonanie płatności.</li>
                                 </ul>
                             </li>
