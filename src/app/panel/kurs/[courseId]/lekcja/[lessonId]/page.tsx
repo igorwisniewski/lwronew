@@ -1,6 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
 import { ArrowLeftIcon, LockClosedIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline'
+import { redirect } from 'next/navigation'
 
 export default async function LessonVideoPlayerPage({ params }: { params: Promise<{ courseId: string, lessonId: string }> }) {
     const resolvedParams = await params;
@@ -8,7 +9,9 @@ export default async function LessonVideoPlayerPage({ params }: { params: Promis
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
 
-    if (!user) return null
+    if (!user) {
+        redirect(`/logowanie?returnTo=/panel/kurs/${courseId}/lekcja/${lessonId}`)
+    }
 
     // Verify access
     const { data: hasAccess } = await supabase

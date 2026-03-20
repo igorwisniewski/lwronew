@@ -43,29 +43,49 @@ export default function CourseDetailsPage({ params }: { params: Promise<{ id: st
 
     useEffect(() => {
         const fetchData = async () => {
+            setLoading(true)
             const supabase = createClient()
 
-            const { data: userData } = await supabase.auth.getUser()
-            if (userData.user) {
-                setUser(userData.user)
-
-                const { data: access } = await supabase
-                    .from('user_courses')
+            try {
+                // 1. Fetch Course Data (Public)
+                const { data: courseData, error: courseError } = await supabase
+                    .from('courses')
                     .select('*')
-                    .eq('user_id', userData.user.id)
-                    .eq('course_id', courseId)
+                    .eq('id', courseId)
                     .single()
+                
+                if (courseError) console.error('Course fetch error:', courseError)
+                if (courseData) setCourse(courseData)
 
-                if (access) setHasAccess(true)
+                // 2. Fetch Lessons Data (Publicly listed curriculum)
+                const { data: lessonsData, error: lessonsError } = await supabase
+                    .from('lessons')
+                    .select('id, title, order') // Only fetch safe curriculum info
+                    .eq('course_id', courseId)
+                    .order('order', { ascending: true })
+                
+                if (lessonsError) console.error('Lessons fetch error:', lessonsError)
+                if (lessonsData) setLessons(lessonsData as Lesson[])
+
+                // 3. Check User and Access
+                const { data: { user: currentUser } } = await supabase.auth.getUser()
+                if (currentUser) {
+                    setUser(currentUser)
+
+                    const { data: access } = await supabase
+                        .from('user_courses')
+                        .select('*')
+                        .eq('user_id', currentUser.id)
+                        .eq('course_id', courseId)
+                        .single()
+
+                    if (access) setHasAccess(true)
+                }
+            } catch (err) {
+                console.error('Data fetching failed:', err)
+            } finally {
+                setLoading(false)
             }
-
-            const { data: courseData } = await supabase.from('courses').select('*').eq('id', courseId).single()
-            if (courseData) setCourse(courseData)
-
-            const { data: lessonsData } = await supabase.from('lessons').select('*').eq('course_id', courseId).order('order', { ascending: true })
-            if (lessonsData) setLessons(lessonsData)
-
-            setLoading(false)
         }
         fetchData()
     }, [courseId])
@@ -169,7 +189,10 @@ export default function CourseDetailsPage({ params }: { params: Promise<{ id: st
                                     </div>
                                 ))}
                                 {lessons.length === 0 && (
-                                    <p className="text-gray-500 italic">Program kursu jest w trakcie przygotowywania.</p>
+                                    <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl text-amber-800 text-sm">
+                                        <p className="font-semibold mb-1">Brak lekcji do wyświetlenia</p>
+                                        <p>Program kursu jest w trakcie przygotowywania lub lekcje nie są widoczne dla gości. Jeśli jesteś administratorem, sprawdź uprawnienia (RLS) w bazie danych.</p>
+                                    </div>
                                 )}
                             </div>
                         </div>
