@@ -64,7 +64,7 @@ function PanelContent() {
             setLoading(false)
         }
         fetchData()
-    }, [])
+    }, [sessionId])
 
     if (loading) {
         return (
