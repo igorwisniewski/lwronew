@@ -5,7 +5,6 @@ import { createClient } from '@/utils/supabase/client'
 import NavDefault from "@/comps/nav";
 import Footer from "@/comps/footer";
 import Link from 'next/link';
-import { PlayCircleIcon } from '@heroicons/react/24/solid';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import gsap from 'gsap';
 import ThumbnailWithLightbox from '@/comps/ThumbnailWithLightbox';

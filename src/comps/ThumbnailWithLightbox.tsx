@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { PlayCircleIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import Image from 'next/image'
 import { createPortal } from 'react-dom'

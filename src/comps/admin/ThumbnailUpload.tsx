@@ -16,7 +16,6 @@ export default function ThumbnailUpload({ targetId, type, currentThumbnailUrl }:
     const [status, setStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle')
     const [error, setError] = useState<string | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(currentThumbnailUrl || null)
-    const [previewType, setPreviewType] = useState<'image' | 'video' | null>(null)
 
     const isVideo = (url: string | null) => {
         if (!url) return false

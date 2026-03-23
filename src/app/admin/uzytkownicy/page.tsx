@@ -1,6 +1,15 @@
 import { createClient } from '@/utils/supabase/server'
 import { grantCourseAccess, revokeCourseAccess } from './actions'
-import { PlusIcon, TrashIcon } from '@heroicons/react/24/outline'
+import { TrashIcon, PlusIcon } from '@heroicons/react/24/outline'
+
+interface UserCourseWithRelations {
+    id: string;
+    user_id: string;
+    course_id: string;
+    created_at: string;
+    users?: { email: string };
+    courses?: { title: string };
+}
 
 export default async function AdminUsersPage() {
     const supabase = await createClient()
@@ -79,7 +88,7 @@ export default async function AdminUsersPage() {
                             </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-gray-200">
-                            {userCourses?.map((uc: any) => (
+                            {(userCourses as unknown as UserCourseWithRelations[])?.map((uc) => (
                                 <tr key={uc.id}>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                                         {uc.users?.email || uc.user_id || 'Brak danych'}

@@ -2,7 +2,6 @@
 
 import { createClient } from '@/utils/supabase/client'
 import Link from 'next/link'
-import { PlayCircleIcon } from '@heroicons/react/24/solid'
 import { useEffect, useRef, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import gsap from 'gsap'
