@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { LockClosedIcon, CheckCircleIcon, PlayCircleIcon } from '@heroicons/react/24/solid';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import gsap from 'gsap';
+import ThumbnailWithLightbox from '@/comps/ThumbnailWithLightbox';
 import { useRef } from 'react';
 import { User } from '@supabase/supabase-js';
 
@@ -201,12 +202,11 @@ export default function CourseDetailsPage({ params }: { params: Promise<{ id: st
                     {/* Sidebar Checkout */}
                     <div className="lg:col-span-1" ref={sidebarRef}>
                         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden sticky top-32 opacity-0">
-                            <div
-                                className="h-48 bg-gray-200 bg-cover bg-center flex items-center justify-center"
-                                style={{ backgroundImage: course.thumbnail_url ? `url(${course.thumbnail_url})` : 'none' }}
-                            >
-                                {!course.thumbnail_url && <PlayCircleIcon className="w-16 h-16 text-gray-400" />}
-                            </div>
+                            <ThumbnailWithLightbox 
+                                url={course.thumbnail_url} 
+                                alt={course.title} 
+                                containerClassName="h-48" 
+                            />
 
                             <div className="p-8">
                                 <div className="text-3xl font-extrabold text-gray-900 mb-6 text-center">

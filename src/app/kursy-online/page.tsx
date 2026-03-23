@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { PlayCircleIcon } from '@heroicons/react/24/solid';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import gsap from 'gsap';
+import ThumbnailWithLightbox from '@/comps/ThumbnailWithLightbox';
 
 interface Course {
     id: string;
@@ -114,13 +115,11 @@ export default function CoursesLandingPage() {
                                 className="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group border border-gray-100 opacity-0 relative"
                                 ref={el => { cardsRef.current[i] = el }}
                             >
-                                <div
-                                    className="h-56 bg-gray-200 bg-cover bg-center flex items-center justify-center relative overflow-hidden"
-                                    style={{ backgroundImage: course.thumbnail_url ? `url(${course.thumbnail_url})` : 'none' }}
-                                >
-                                    <div className="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-colors duration-300"></div>
-                                    <PlayCircleIcon className="w-16 h-16 text-white opacity-80 z-10 transform scale-90 group-hover:scale-100 transition-transform duration-300" />
-                                </div>
+                                <ThumbnailWithLightbox 
+                                    url={course.thumbnail_url} 
+                                    alt={course.title} 
+                                    containerClassName="h-56" 
+                                />
 
                                 <div className="p-8 flex-1 flex flex-col">
                                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{course.title}</h3>

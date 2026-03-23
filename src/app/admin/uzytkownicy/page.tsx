@@ -12,15 +12,18 @@ export default async function AdminUsersPage() {
     const { data: courses } = await supabase.from('courses').select('*').order('created_at', { ascending: false })
 
     // Pobieramy wykaz przypisanych kursow
-    const { data: userCourses } = await supabase
+    const { data: userCourses, error: userCoursesError } = await supabase
         .from('user_courses')
         .select(`
-      id,
-      granted_at,
-      users ( id, email ),
-      courses ( id, title )
-    `)
-        .order('granted_at', { ascending: false })
+            *,
+            users:user_id ( email ),
+            courses:course_id ( title )
+        `)
+        .order('created_at', { ascending: false })
+
+    if (userCoursesError) {
+        console.error('SERVER-ERROR: Error fetching user courses:', JSON.stringify(userCoursesError, null, 2))
+    }
 
     return (
         <div>
@@ -65,50 +68,54 @@ export default async function AdminUsersPage() {
             {/* Access List */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                 <h2 className="text-lg font-semibold p-4 border-b text-gray-800">Lista przypisanych dostępów</h2>
-                <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
-                        <tr>
-                            <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Użytkownik</th>
-                            <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kurs</th>
-                            <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Przyznano</th>
-                            <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Akcje</th>
-                        </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
-                        {userCourses?.map((uc) => (
-                            <tr key={uc.id}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                    {/* @ts-expect-error Supabase types */}
-                                    {uc.users?.email || 'Brak danych'}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                                    {/* @ts-expect-error Supabase types */}
-                                    {uc.courses?.title || 'Brak danych'}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {new Date(uc.granted_at).toLocaleDateString()}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <form action={async () => {
-                                        'use server'
-                                        await revokeCourseAccess(uc.id)
-                                    }}>
-                                        <button type="submit" className="text-red-600 hover:text-red-900 flex items-center justify-end w-full">
-                                            <TrashIcon className="w-4 h-4 mr-1" /> Odbierz dostęp
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        ))}
-                        {(!userCourses || userCourses.length === 0) && (
+                <div className="overflow-x-auto">
+                    <table className="min-w-full divide-y divide-gray-200">
+                        <thead className="bg-gray-50">
                             <tr>
-                                <td colSpan={4} className="px-6 py-4 text-center text-sm text-gray-500">
-                                    Brak przypisanych dostępów.
-                                </td>
+                                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Użytkownik</th>
+                                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kurs</th>
+                                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Przyznano</th>
+                                <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Akcje</th>
                             </tr>
-                        )}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="bg-white divide-y divide-gray-200">
+                            {userCourses?.map((uc: any) => (
+                                <tr key={uc.id}>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                        {uc.users?.email || uc.user_id || 'Brak danych'}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                        {uc.courses?.title || uc.course_id || 'Brak danych'}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        {uc.created_at ? new Date(uc.created_at).toLocaleDateString() : '---'}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <form action={async () => {
+                                            'use server'
+                                            await revokeCourseAccess(uc.id)
+                                        }}>
+                                            <button type="submit" className="text-red-600 hover:text-red-900 flex items-center justify-end w-full">
+                                                <TrashIcon className="w-4 h-4 mr-1" /> Odbierz dostęp
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            ))}
+                            {(!userCourses || userCourses.length === 0) && (
+                                <tr>
+                                    <td colSpan={4} className="px-6 py-4 text-center text-sm text-gray-500">
+                                        {userCoursesError ? (
+                                            <span className="text-red-500">
+                                                Błąd ładowania danych: {userCoursesError.message || JSON.stringify(userCoursesError)}
+                                            </span>
+                                        ) : 'Brak przypisanych dostępów.'}
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     )

@@ -6,6 +6,7 @@ import { PlayCircleIcon } from '@heroicons/react/24/solid'
 import { useEffect, useRef, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import gsap from 'gsap'
+import ThumbnailWithLightbox from '@/comps/ThumbnailWithLightbox'
 
 interface UserCourse {
     course_id: string;
@@ -111,17 +112,11 @@ function UserCoursesList({ userCourses }: { userCourses: UserCourse[] | null }) 
                                 ref={el => { cardsRef.current[i] = el }}
                                 className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col hover:shadow-lg transition-shadow border border-gray-100 opacity-0"
                             >
-                                <div
-                                    className="h-48 bg-gray-200 bg-cover bg-center flex items-center justify-center relative"
-                                    style={{ backgroundImage: course.thumbnail_url ? `url(${course.thumbnail_url})` : 'none' }}
-                                >
-                                    {!course.thumbnail_url && (
-                                        <span className="text-gray-400 font-medium">Brak miniaturki</span>
-                                    )}
-                                    <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                        <PlayCircleIcon className="w-16 h-16 text-white opacity-80" />
-                                    </div>
-                                </div>
+                                    <ThumbnailWithLightbox 
+                                        url={course.thumbnail_url} 
+                                        alt={course.title} 
+                                        containerClassName="h-48" 
+                                    />
                                 <div className="p-6 flex-1 flex flex-col">
                                     <h3 className="text-lg font-bold text-gray-900 mb-2">{course.title}</h3>
                                     <p className="text-sm text-gray-600 mb-4 flex-1 line-clamp-3">{course.description}</p>
