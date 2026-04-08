@@ -7,7 +7,7 @@ import Footer from "@/comps/footer";
 const packages = [
     {
         name: "Dodatkowe godziny",
-        price: "140zł",
+        price: "150zł",
         features: [" Cena za jedną godzinę "],
     },
     {
@@ -24,7 +24,7 @@ const packages = [
     },
     {
         name: "Dodatkowe godziny dla naszych kursantów",
-        price: "120zł",
+        price: "130zł",
         features: [" Cena za jedną godzinę "],
     },
 ];
