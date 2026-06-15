@@ -6,26 +6,32 @@ import Footer from "@/comps/footer";
 
 const packages = [
     {
-        name: "Dodatkowe godziny",
-        price: "150zł",
-        features: [" Cena za jedną godzinę "],
-    },
-    {
         name: "Kurs na prawo jazdy kategorii B",
-        price: "4199zł",
-        features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach","egzamin wewnętrzny praktyczny i teroretyczny"],
+        price: "4499zł",
+        features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach", "Egzamin wewnętrzny praktyczny i teoretyczny"],
         highlighted: true,
     },
     {
         name: "Kurs przyspieszony na prawo jazdy kat. B",
-        price: "5199zł",
-        features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach","egzamin wewnętrzny praktyczny i teroretyczny"],
+        price: "5699zł",
+        features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach", "Egzamin wewnętrzny praktyczny i teoretyczny"],
+        highlighted: true,
+    },
+    {
+        name: "Kurs na prawo jazdy w języku angielskim",
+        price: "5499zł",
+        features: ["Zajęcia prowadzone w języku angielskim", "30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach", "Egzamin wewnętrzny praktyczny i teoretyczny"],
         highlighted: true,
     },
     {
         name: "Dodatkowe godziny dla naszych kursantów",
-        price: "130zł",
-        features: [" Cena za jedną godzinę "],
+        price: "140zł",
+        features: ["Cena za jedną godzinę"],
+    },
+    {
+        name: "Dodatkowe godziny dla kursantów spoza szkoły",
+        price: "160zł",
+        features: ["Cena za jedną godzinę"],
     },
 ];
 
