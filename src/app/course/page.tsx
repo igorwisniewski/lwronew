@@ -83,7 +83,7 @@ const KursySection = () => {
      
             <main>
                 <NavDefault/>
-                <section className="bg-gray-50 py-20 mt-10">
+                <section className="bg-white py-20 mt-10 px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-4xl font-bold">Wybierz idealny kurs jazdy</h2>
                         <p className="text-gray-600 mt-2">
@@ -91,7 +91,7 @@ const KursySection = () => {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-3/4 mx-auto px-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-screen-xl mx-auto">
                         {packages.map((pkg) => (
                             <div
                                 key={pkg.name}
