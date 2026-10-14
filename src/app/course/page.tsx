@@ -12,6 +12,12 @@ const packages = [
         highlighted: true,
     },
     {
+        name: "Kurs poranny na prawo jazdy kat. B",
+        price: "4299zł",
+        features: ["Jazdy do godziny 12:00", "30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach", "Egzamin wewnętrzny praktyczny i teoretyczny"],
+        highlighted: true,
+    },
+    {
         name: "Kurs przyspieszony na prawo jazdy kat. B",
         price: "5699zł",
         features: ["30 godzin wykładów", "30 godzin zajęć praktycznych", "Możliwość płatności w ratach", "Egzamin wewnętrzny praktyczny i teoretyczny"],
@@ -91,7 +97,7 @@ const KursySection = () => {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-screen-xl mx-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-screen-xl mx-auto">
                         {packages.map((pkg) => (
                             <div
                                 key={pkg.name}
