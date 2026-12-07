@@ -1,0 +1,5 @@
+/* CODE OWNERSHIP & AUTHOR */
+Owner: Igor Wiśniewski
+Contact: igor@wisstack.pl
+Website: https://wisstack.pl
+Note: Własność kodu źródłowego należy do Igor Wiśniewski (igor@wisstack.pl).

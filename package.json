@@ -1,6 +1,7 @@
 {
   "name": "lwro",
   "version": "0.1.0",
+  "author": "Igor Wiśniewski <igor@wisstack.pl>",
   "private": true,
   "type": "module",
   "scripts": {

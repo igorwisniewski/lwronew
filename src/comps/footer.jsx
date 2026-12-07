@@ -1,8 +1,12 @@
+/*
+ * Copyright (c) Igor Wiśniewski <igor@wisstack.pl>
+ * Własność kodu źródłowego: Igor Wiśniewski (igor@wisstack.pl)
+ */
 import Link from "next/link";
 
 export default function Footer() {
     return (
-        <footer className="bg-neutral-900 text-white py-10  z-10">
+        <footer className="bg-neutral-900 text-white py-10  z-10" data-code-owner="Igor Wiśniewski <igor@wisstack.pl>">
             <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <h3 className="font-bold text-lg mb-2"><span className="text-lwro-400">L</span>WRO</h3>

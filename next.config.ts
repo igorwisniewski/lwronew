@@ -1,6 +1,23 @@
+/*
+ * Copyright (c) Igor Wiśniewski <igor@wisstack.pl>
+ * Własność kodu źródłowego: Igor Wiśniewski (igor@wisstack.pl)
+ */
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-Code-Owner',
+            value: 'Igor Wisniewski <igor@wisstack.pl>',
+          },
+        ],
+      },
+    ];
+  },
   // Dozwolone originy dla Server Actions (produkcja i dev)
   allowedDevOrigins: [
     'localhost:3000',

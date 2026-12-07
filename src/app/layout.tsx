@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) Igor Wiśniewski <igor@wisstack.pl>
+ * Własność kodu źródłowego: Igor Wiśniewski (igor@wisstack.pl)
+ */
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -17,6 +21,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LWRO - Strona Główna",
   description: "Szkoła Jazdy LWRO Wrocław: Kursy prawa jazdy kat. B. Bezstresowa nauka, wysoka zdawalność.",
+  authors: [{ name: "Igor Wiśniewski", url: "https://wisstack.pl" }],
+  creator: "Igor Wiśniewski <igor@wisstack.pl>",
+  other: {
+    "code-owner": "Igor Wiśniewski <igor@wisstack.pl>",
+    "copyright": "© Igor Wiśniewski (igor@wisstack.pl). Wszelkie prawa do kodu źródłowego zastrzeżone.",
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-code-owner="Igor Wiśniewski <igor@wisstack.pl>">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) Igor Wiśniewski <igor@wisstack.pl>
+ * Własność kodu źródłowego: Igor Wiśniewski (igor@wisstack.pl)
+ */
 import { updateSession } from '@/utils/supabase/middleware'
 import { type NextRequest } from 'next/server'
 
